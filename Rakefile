@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require 'rake/testtask'
 require 'rb_sys/extensiontask'
 require 'rubygems/package'
+require 'shellwords'
 
 GEMSPEC = Gem::Specification.load('cache_machines.gemspec')
 
@@ -28,10 +28,10 @@ if ENV.key?('RUBY_TARGET')
   Rake::Task[host_binary].clear_prerequisites if Rake::Task.task_defined?(host_binary)
 end
 
-Rake::TestTask.new(:ruby_test) do |task|
-  task.libs << 'lib'
-  task.libs << 'test'
-  task.pattern = 'test/**/*_test.rb'
+desc 'Run the Ruby tests with padded_cell'
+task :ruby_test do
+  files = ENV.fetch('TEST', '').split(',')
+  sh 'padded_cell', *files, *Shellwords.split(ENV.fetch('TESTOPTS', ''))
 end
 
 desc 'Compile the native extension and test Ruby boundaries'
