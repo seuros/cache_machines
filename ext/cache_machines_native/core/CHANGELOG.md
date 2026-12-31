@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/seuros/cache_machines/compare/cache-machines-v0.5.0...cache-machines-v0.5.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([36d3530](https://github.com/seuros/cache_machines/commit/36d3530a9a6e3765eab14267408e13f2508d41ec))
+
 ## [0.5.0](https://github.com/seuros/cache_machines/compare/cache-machines-v0.4.0...cache-machines-v0.5.0) (2026-11-16)
 
 
